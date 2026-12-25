@@ -1,27 +1,51 @@
 # LexCompiler
 
-**Neuro-Symbolic Law-to-AST Compiler, SMT/Z3 Formal Verifier, and Autonomous Pull Request Enforcer**
+**What the contract says, checked in every pull request.**
 
-`Domain: JusticeSphere AI / ComplianceOS / GovernanceIQ` | `Engine: Microsoft Z3 (z3-solver) + OPA Rego + Polyglot AST` | `Protocol: MCP JSON-RPC 2.0 (2025-03-26)`
+LexCompiler turns clauses from contracts and regulations into rules that Legal approves, then checks every pull request against them. When code breaks a rule, the check fails and names the clause, the file and the line. The Z3 theorem prover decides, not an AI model.
 
-![LexCompiler: the problem, the workflow and the architecture](docs/submission/lexcompiler-architecture.png)
+![A failed check: the contract clause on the left, the line of code that breaks it on the right](docs/images/finding.jpg)
 
----
+**See it working**
 
-## Abstract
+- **Live demo:** https://lexcompiler.35-154-120-57.sslip.io (sign-in is by invitation; the server is scheduled to stop on December 26, 2026)
+- **A real pull request it checks:** [finhealth-core-platform #6](https://github.com/MRSHAKILS/finhealth-core-platform/pull/6/checks)
+- **Two-minute video, with subtitles and no sound:** [lexcompiler-loop.mp4](docs/video/lexcompiler-loop.mp4). There is also a [narrated demo](docs/video/lexcompiler-demo.mp4), recorded before the current design.
 
-Enterprise software compliance suffers from a structural impedance mismatch: regulatory statutes and enterprise Data Processing Agreements (DPAs) are authored in natural language, whereas production systems execute as deterministic code and relational schemas. Legal teams interpret regulatory updates in static documents while engineering teams ship hundreds of commits per week across API routes, caching workers, and database schemas.
+## How it works
 
-**LexCompiler** eliminates the manual translation layer between statutory text and source code. It ingests live regulatory feeds (GDPR, HIPAA, EU AI Act, CCPA/CPRA, EUR-Lex, U.S. Federal Register) and custom enterprise contracts, compiles normative clauses into modal deontic logic predicates, synthesizes machine-verifiable **SMT-LIB2** assertions and **Open Policy Agent (OPA / Rego)** rules, and evaluates them against a repository's live **Abstract Syntax Tree (AST)** and **SQL DDL schemas**.
+1. **Legal adds a clause.** An AI model can read the value, for example 72 hours. It counts as confirmed only if the quote is in the clause and a separate parser reads the same value. AI is off by default.
+2. **Legal approves the rule.** The clause becomes plain language for people, and SMT-LIB2 and Rego for machines. Nothing is enforced before approval.
+3. **Every pull request is checked.** LexCompiler reads the SQL, Python and TypeScript, and Z3 checks the facts against the rules. Only findings the pull request adds will block it.
+4. **Exceptions have an end date.** An engineer can ask for one, but only Legal can approve it. When it expires, the check fails again.
+5. **Auditors check for themselves.** Every decision and check is signed and linked to the record before it. An auditor opens a share link, without an account, and their own browser verifies the signatures.
 
-When a statutory clause is amended or a code commit introduces a compliance regression, LexCompiler:
-1. Proves the mathematical contradiction (`UNSAT`) using the **Microsoft Z3 Theorem Prover** and extracts the minimal **Unsat Core** and **Counterexample Witness Model**.
-2. Pinpoints the exact offending AST nodes and line ranges across SQL, Python, and TypeScript modules.
-3. Synthesizes an AST-preserving code patch via Counterexample-Guided Inductive Synthesis (CEGIS), verifies in an isolated Z3 sandbox that the patched AST transitions from `UNSAT` to `SAT`, and commits the remediation branch with an **RFC 8032 Ed25519** cryptographic conformity certificate and **OASIS SARIF v2.1.0** report.
+| The approved rule, with the quoted words highlighted | The auditor's page, after checking the signatures |
+| :---: | :---: |
+| ![An approved rule with its source clause](docs/images/rule.jpg) | ![The auditor's page with verified signatures](docs/images/evidence.jpg) |
+
+Clauses can be in English or Bangla. Coding assistants such as Claude Code, Cursor and Kiro can run the same check over MCP before the code is pushed.
+
+**What it doesn't do:** LexCompiler isn't legal advice, and it doesn't guarantee compliance. It proves specific rules against the facts it reads from the code. FinHealth AI and its people are made up for the demo.
+
+## Contents
+
+- [System architecture](#system-architecture)
+- [Formal verification semantics](#formal-verification-semantics)
+- [Core subsystems](#core-subsystems)
+- [Getting started](#getting-started)
+- [Checking pull requests with the GitHub App](#github-app-checking-pull-requests)
+- [Configuration reference](#configuration-reference)
+- [Security model](#security-model)
+- [API reference](#rest--mcp-api-reference)
+- [n8n workflow automation](#n8n-workflow-automation)
+- [Team and license](#team-and-license)
 
 ---
 
 ## System Architecture
+
+![LexCompiler: the problem, the workflow and the architecture](docs/submission/lexcompiler-architecture.png)
 
 ```mermaid
 flowchart TB
@@ -122,7 +146,7 @@ LexCompiler constructs the verification formula $\Phi = R_{\text{Law}} \land S_{
 ```
 
 - If `check-sat` returns `unsat`, the codebase violates the statute. The minimal **Unsat Core** identifies the exact conflicting statutory and AST assertions (e.g., `law_max_retention_72h` vs. `ast_postgres_retention_720h`).
-- If `check-sat` returns `sat`, the codebase is mathematically proven compliant (`Q.E.D.`) with respect to the modeled invariants.
+- If `check-sat` returns `sat`, the facts read from the code satisfy the modeled rules. This proves those rules only, not compliance in general.
 
 ---
 
@@ -186,7 +210,7 @@ npm start
 
 ### The Web App
 
-`http://localhost:3001` is the product: sign in, then Overview, Rules (the rule card Legal approves), Checks, Exceptions, Evidence (signed log and share links), Coding assistants (personal MCP tokens) and Settings. The original engine screens are at `/lab`.
+`http://localhost:3001` is the product: sign in, then Overview, Rules (the rule card Legal approves), Checks, Exceptions, Evidence (signed log and share links), Coding assistants (personal MCP tokens) and Settings. The engine console, for engineers, is at `/lab`. An auditor opens `/share/<token>` without an account.
 
 ```bash
 # Demo workspace "FinHealth AI" with four sign-in accounts (passwords go to data/demo-accounts.txt)
@@ -195,7 +219,7 @@ npm run seed:demo -- --demo
 LEXCOMPILER_SIGN_IN=password npm run start:tsx
 ```
 
-Coding assistants connect to `POST /mcp` with a token from the Coding assistants page. `docs/HANDOFF.md` has the full demo script; `docs/PRODUCT_GUIDE.md` section 5.9 has the configuration for each client.
+Coding assistants connect to `POST /mcp` with a token from the Coding assistants page. [`docs/submission/SHOWCASE_SCRIPT.md`](docs/submission/SHOWCASE_SCRIPT.md) is the step-by-step demo guide; `docs/PRODUCT_GUIDE.md` section 5.9 has the configuration for each client.
 
 ### Developer Scripts
 
@@ -387,6 +411,8 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | npx tsx server/mcp/stdio
 
 ### Docker Deployment
 
+To host it with HTTPS, as the live demo is hosted, follow [`docs/DEPLOY.md`](docs/DEPLOY.md). To try the image locally:
+
 ```bash
 LEXCOMPILER_API_TOKEN="$(openssl rand -hex 32)" docker compose up --build -d
 ```
@@ -449,11 +475,13 @@ A workspace owner can point the workspace at a webhook URL. LexCompiler then sen
 
 ---
 
-## License
+## Team and License
 
-MIT License (see [`LICENSE`](LICENSE)). Built for the International AI Builders Congress (JusticeSphere AI — ComplianceOS / GovernanceIQ Track) by:
+Built for the International AI Builders Congress (JusticeSphere AI, ComplianceOS / GovernanceIQ track) by:
 
 - **Shahriar Ahmed Seam** ([@shahriar-ahmed-seam](https://github.com/shahriar-ahmed-seam))
 - **Shakil Ahmed** ([@MRSHAKILS](https://github.com/MRSHAKILS))
+
+MIT License, see [`LICENSE`](LICENSE).
 
 More detail: [`docs/PRODUCT_GUIDE.md`](docs/PRODUCT_GUIDE.md) (the product and its phases), [`docs/HANDOFF.md`](docs/HANDOFF.md) (current state and live runs), [`docs/DEPLOY.md`](docs/DEPLOY.md) (deployment).
