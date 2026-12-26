@@ -1,5 +1,7 @@
 # How to present LexCompiler
 
+> **The showcase is over.** The live site was deleted on December 26, 2026. To present again, deploy a new server (`docs/DEPLOY.md`) and use its address in place of the links below.
+
 For whoever presents. You need a laptop, the internet and the passwords. You don't need Shakil, Shakil's laptop, or any code. Everything runs on our server and on GitHub.
 
 It takes about six minutes. There is a three-minute version near the end.
@@ -15,8 +17,6 @@ It takes about six minutes. There is a three-minute version near the end.
 | Passwords | Ask Shakil. They are not in this file, because it is public |
 | Video for the second laptop | `docs/video/lexcompiler-loop.mp4`: silent, with subtitles. Download it before you leave home. It is also the backup if the internet fails |
 | Backup internet | A phone hotspot |
-
-The server turns itself off on **December 26 at 11:59 PM** Bangladesh time.
 
 ## Set up, 15 minutes before
 

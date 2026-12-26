@@ -8,8 +8,7 @@ LexCompiler turns clauses from contracts and regulations into rules that Legal a
 
 **See it working**
 
-- **Live demo:** https://lexcompiler.35-154-120-57.sslip.io (sign-in is by invitation; the server is scheduled to stop on December 26, 2026)
-- **A real pull request it checks:** [finhealth-core-platform #6](https://github.com/MRSHAKILS/finhealth-core-platform/pull/6/checks)
+- **A real pull request it checked:** [finhealth-core-platform #6](https://github.com/MRSHAKILS/finhealth-core-platform/pull/6/checks)
 - **Two-minute video, with subtitles and no sound:** [lexcompiler-loop.mp4](docs/video/lexcompiler-loop.mp4). There is also a [narrated demo](docs/video/lexcompiler-demo.mp4), recorded before the current design.
 
 ## How it works
@@ -411,7 +410,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | npx tsx server/mcp/stdio
 
 ### Docker Deployment
 
-To host it with HTTPS, as the live demo is hosted, follow [`docs/DEPLOY.md`](docs/DEPLOY.md). To try the image locally:
+To host it with HTTPS follow [`docs/DEPLOY.md`](docs/DEPLOY.md). To try the image locally:
 
 ```bash
 LEXCOMPILER_API_TOKEN="$(openssl rand -hex 32)" docker compose up --build -d

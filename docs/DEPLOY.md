@@ -102,7 +102,9 @@ Never put a server on the internet before? The whole thing is: rent a small Linu
 
 ## The showcase server
 
-Deployed on December 25, 2026, with the steps above.
+**Deleted on December 26, 2026, after the showcase:** the server, its disk and its IP address are gone, so the addresses and commands below no longer work. They stay here as a record for the next deployment. A backup of its data is on Shakil's laptop (`data/aws/final-backup.tgz`, not in git).
+
+It was deployed on December 25, 2026, with the steps above.
 
 | | |
 |---|---|

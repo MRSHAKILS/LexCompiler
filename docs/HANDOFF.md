@@ -1,14 +1,14 @@
 # LexCompiler handoff
 
-Updated December 25, 2026. Judging is on **December 26, 2026**.
+Updated December 26, 2026, after the showcase.
 
 **Current priority:** make the 6-agent crew in `AGENTS.md` real. Don't trim the claims in `AGENTS.md` or the README; build toward them. Where the work stands and what's left is in [The agent crew](#the-agent-crew).
 
 This file covers where the work stands, how to run the demo, the demo-video script, and what's next. The full plan is in `docs/PRODUCT_GUIDE.md`: section 4 has the build phases, section 5 covers AI, RAG and MCP, and section 7 has the schedule.
 
-## Live showcase server (December 25, 2026): start here
+## Showcase server (December 25 to 26, 2026): start here
 
-- **The site is live:** https://lexcompiler.35-154-120-57.sslip.io, on AWS in Mumbai. `docs/DEPLOY.md`, "The showcase server", has how to reset, update and stop it, and what it costs.
+- **The site is offline.** The AWS server was deleted after the showcase on December 26, 2026. `docs/DEPLOY.md`, "The showcase server", has how to reset, update and stop it, and what it costs.
 - **The script for showing it:** `docs/submission/SHOWCASE_SCRIPT.md` (step by step, for anyone on the team: what to open, click and say, how to present it again without a reset, and likely questions).
 - **Tested on the live site:** the four sign-ins, the AI clause reading, rule approval, the pull request turning red and then green after an exception, the share link with signature checking in a browser, an assistant token with the six MCP tools, and an agent-crew run (`PATCH_VERIFIED`, 12 s).
 - **The interface was redesigned on December 25.** One light design for every screen, including `/legal`, `/settings`, the auditor page and `/lab`:
